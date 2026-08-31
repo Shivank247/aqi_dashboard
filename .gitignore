@@ -1,0 +1,10 @@
+@"
+.env
+.env.*
+!.env.example
+venv/
+ven/
+__pycache__/
+*.pyc
+instance/
+"@ | Set-Content .gitignore

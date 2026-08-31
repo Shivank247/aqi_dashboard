@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="container">
+  <h1>Smart AQI & Pollution Dashboard</h1>
+
+  <div class="search">
+    <input type="text" id="cityInput" placeholder="Enter city name" />
+    <button id="searchBtn">Get Air Quality</button>
+  </div>
+
+  <div id="dashboard" style="display: none;">
+    <div class="card aqi-card">
+      <h2 id="locationName"></h2>
+      <p class="aqi-value" id="aqiValue">--</p>
+      <p class="aqi-status" id="aqiStatus">--</p>
+    </div>
+
+    <div class="card health-advisory" id="healthAdvisory" style="display: none;">
+      <h3>Health Advisory</h3>
+      <ul>
+        <li>Very poor air. Serious health effects for vulnerable groups.</li>
+        <li>Stay indoors as much as possible.</li>
+        <li>Use air purifiers or DIY filters if available.</li>
+        <li>Avoid outdoor exercise completely.</li>
+        <li>Seal doors and windows at home for maximum time.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Pollutant Levels (µg/m³)</h3>
+      <div class="pollutant-grid" id="pollutantGrid"></div>
+    </div>
+
+    <div class="card chart-container">
+      <h3>Pollutant Composition</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="card chart-container">
+      <h3>Pollution Trends</h3>
+      <select id="trendView">
+        <option value="hourly">Last 24h (Hourly)</option>
+        <option value="weekly">Last 7 Days</option>
+        <option value="monthly">Last 30 Days</option>
+      </select>
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <p id="error" class="error-msg"></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
